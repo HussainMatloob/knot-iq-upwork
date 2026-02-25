@@ -27,3 +27,44 @@ class BaseApi {
     _instance._authToken = token;
   }
 }
+
+
+// class BaseApi {
+//   BaseApi._internal() {
+//     _dio = Dio(
+//       BaseOptions(
+//         baseUrl: AppUrl.baseUrl,
+//         sendTimeout: const Duration(seconds: 120),
+//         connectTimeout: const Duration(seconds: 120),
+//         receiveTimeout: const Duration(seconds: 120),
+//         headers: {'Accept': 'application/json'},
+//       ),
+//     );
+
+//     // Optional: Logging for production debugging
+//     _dio.interceptors.add(
+//       LogInterceptor(requestBody: true, responseBody: true),
+//     );
+//   }
+
+//   static final BaseApi _instance = BaseApi._internal();
+
+//   static BaseApi get instance => _instance;
+
+//   late final Dio _dio;
+
+//   static Dio get dio => _instance._dio;
+
+//   String? _authToken;
+
+//   String? get authToken => _authToken;
+
+//   // void setAuthToken(String? token) {
+//   //   _authToken = token;
+//   // }
+//   static void setAuthToken(String? token) {
+//     _instance._authToken = token;
+//   }
+// }
+
+ 
