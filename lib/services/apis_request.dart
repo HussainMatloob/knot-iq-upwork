@@ -183,3 +183,138 @@ class ApiRequest {
     }
   }
 }
+
+// class ApiRequest {
+//   ApiRequest._internal();
+
+//   static final ApiRequest _instance = ApiRequest._internal();
+
+//   factory ApiRequest() => _instance;
+
+//   final Dio _dio = BaseApi.dio;
+
+//   Options _buildOptions(bool isAuthenticated) {
+//     final token = BaseApi.instance.authToken;
+
+//     return Options(
+//       headers: isAuthenticated && token != null
+//           ? {'Authorization': 'Bearer $token'}
+//           : null,
+//     );
+//   }
+
+//   /*---------------------------------------------------------*/
+//   /*                         GET                             */
+//   /*---------------------------------------------------------*/
+//   Future<Response> getRequest(
+//     String apiPath, {
+//     Map<String, dynamic>? queryParameters,
+//     bool isAuthenticated = false,
+//   }) async {
+//     try {
+//       return await _dio.get(
+//         apiPath,
+//         queryParameters: queryParameters,
+//         options: _buildOptions(isAuthenticated),
+//       );
+//     } on DioException catch (e) {
+//       throw AppExceptions.handleDioError(e);
+//     }
+//   }
+
+//   /*---------------------------------------------------------*/
+//   /*                         POST                            */
+//   /*---------------------------------------------------------*/
+//   Future<Response> postRequest(
+//     String apiPath, {
+//     Map<String, dynamic>? queryParameters,
+//     bool isAuthenticated = false,
+//   }) async {
+//     try {
+//       return await _dio.post(
+//         apiPath,
+//         data: queryParameters,
+//         options: _buildOptions(isAuthenticated),
+//       );
+//     } on DioException catch (e) {
+//       throw AppExceptions.handleDioError(e);
+//     }
+//   }
+
+//   /*---------------------------------------------------------*/
+//   /*                         PATCH                           */
+//   /*---------------------------------------------------------*/
+//   Future<Response> putRequest(
+//     String apiPath, {
+//     Map<String, dynamic>? data,
+//     bool isAuthenticated = false,
+//   }) async {
+//     try {
+//       return await _dio.patch(
+//         apiPath,
+//         data: data,
+//         options: _buildOptions(isAuthenticated),
+//       );
+//     } on DioException catch (e) {
+//       throw AppExceptions.handleDioError(e);
+//     }
+//   }
+
+//   /*---------------------------------------------------------*/
+//   /*                         DELETE                          */
+//   /*---------------------------------------------------------*/
+//   Future<Response> deleteRequest(
+//     String apiPath, {
+//     Map<String, dynamic>? data,
+//     bool isAuthenticated = false,
+//   }) async {
+//     try {
+//       return await _dio.delete(
+//         apiPath,
+//         data: data,
+//         options: _buildOptions(isAuthenticated),
+//       );
+//     } on DioException catch (e) {
+//       throw AppExceptions.handleDioError(e);
+//     }
+//   }
+
+//   /*---------------------------------------------------------*/
+//   /*                    MULTIPART REQUEST                    */
+//   /*---------------------------------------------------------*/
+//   Future<Response> multipartRequest(
+//     String apiPath, {
+//     Map<String, dynamic>? fields,
+//     List<File>? mediaFiles,
+//     String fileFieldName = "files",
+//     bool isAuthenticated = false,
+//   }) async {
+//     try {
+//       final List<MultipartFile> multipartFiles = [];
+
+//       if (mediaFiles != null) {
+//         for (final file in mediaFiles) {
+//           multipartFiles.add(
+//             await MultipartFile.fromFile(
+//               file.path,
+//               filename: file.path.split("/").last,
+//             ),
+//           );
+//         }
+//       }
+
+//       final formData = FormData.fromMap({
+//         if (fields != null) ...fields,
+//         if (multipartFiles.isNotEmpty) fileFieldName: multipartFiles,
+//       });
+
+//       return await _dio.post(
+//         apiPath,
+//         data: formData,
+//         options: _buildOptions(isAuthenticated),
+//       );
+//     } on DioException catch (e) {
+//       throw AppExceptions.handleDioError(e);
+//     }
+//   }
+// }
